@@ -4,8 +4,9 @@
     box-sizing: border-box;
 }
 body{
-    background-color:#16426f;
-    color: white
+    background-color:#1a1a1a;
+    color: white;
+    font-size: 1rem;
 }
 
 
@@ -16,9 +17,14 @@ body{
     justify-content: center;
     align-items: center;
 }
+.menu .nav-link{
+    color: rgb(15, 92, 147);
+    margin: 10px;
+    font-weight: bold;
+}
 .titulo{
-    background-color: #004286;
-    color: #00C97A;
+    background-color: #2f2e2eb8;
+    color: #ffffff;
     width: 100%;
     text-align: center;
     padding: 2rem;
@@ -26,7 +32,7 @@ body{
 .subtitulo{
     width: 100%;
     text-align: center;
-    color:#ffd166;
+    color:red;
     padding: 1rem;
 }
 
@@ -39,7 +45,73 @@ main{
 
 
 
-/* ESTILOS ESPECIFICOS DE DOCUMENTO LSITAR */
+/* ESTILOS ESPECIFICOS DE DOCUMENTO LISTAR */
+
 .tabla{
     padding: 1rem;
+}
+
+.table-dark .numero-id{
+    color: #04fef6 ;
+}
+.boton{
+    margin: 5px;
+    border-radius: 5px;
+    padding: 2px 5px ;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 500;
+}
+
+.boton:hover{
+    background-color: #04fef6;
+    color: black;
+    transition: background-color 0.3s ease;
+}
+.boton:active{
+    transform: translate(2px, 2px);
+}
+.boton-marcar{
+    background-color: #21b809;
+}
+
+.boton-eliminar{
+    background-color: rgb(228, 10, 10);
+    
+}
+
+.boton-agregar{
+    padding: 5px 20px;
+    margin-top: 30px;
+    background-color: rgb(15, 92, 147);
+
+}
+
+
+/* ESTILOS ESPECIFICOS DE DOCUMENTO AGREGAR */
+.titulo-tarea{
+    color: rgb(15, 92, 147);
+    font-weight: 700;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.boton-guardar-tarea{
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: rgb(15, 92, 147);
+    width: 100vh;
+}
+
+.formulario{
+    display: flex;
+    justify-content: center;
+}
+
+
+
+.estadisticas .row {
+    display: flex;
+    justify-content:center;
+    align-items: center;
 }

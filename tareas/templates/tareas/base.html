@@ -5,19 +5,34 @@
 <html>
 <head>
     <title>TASKFLOW</title>
-    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'tareas/css/style.css' %}">
 </head>
 <body>
     <header>
+        
         <div class="encabezado">
-            <h1 class="titulo">TASKFLOW</h1>
-            <h2 class="subtitulo">Sistema Gestor de Tareas</h2>
-        </div>
-
-        <nav>
-            <a href="{% url 'listar_tareas' %}">Listar tareas</a>
-            <a href="{% url 'estadisticas' %}">estadisticas</a>
+                <h1 class="titulo">TASKFLOW</h1>
+            </div >
+        <nav class="menu">
+            
+            <div class="nav-overflow" data-bs-toggle="nav-overflow">
+                <ul class="nav nav-underline">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'listar_tareas' %}">Listar tareas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'estadisticas' %}">Estadisticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'agregar_tarea' %}">Agregar tarea</a>
+                    </li> 
+                </ul>
+            </div> 
         </nav>
     </header>
 
@@ -27,8 +42,12 @@
     </main>
 
     <footer>
-        <h3>Ideodiseño company</h3>
+        <br>
+        <br>
+        
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     {% django_browser_reload_script %}
 </body>

@@ -33,13 +33,26 @@ def agregar_tarea(request):
 
 def eliminar_tarea(request, id):
     if request.method == "POST":
-        pass  # tu lógica aquí
+        tareas = cargar_tareas()
+        
+        for tarea in tareas:
+            if tarea["id"] == id:
+                tareas.remove(tarea)
+                break
+            
+    guardar_tareas(tareas)
+    
     return redirect('listar_tareas')
 
 
 def marcar_tarea(request, id):
     if request.method == "POST":
-        pass  # tu lógica aquí
+        tareas = cargar_tareas()
+        for tarea in tareas:
+            if tarea["id"] == id:
+                tarea["estado"] = True
+                break
+        guardar_tareas(tareas)
     return redirect('listar_tareas')
 
 

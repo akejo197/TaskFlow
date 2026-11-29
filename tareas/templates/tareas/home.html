@@ -1,21 +1,30 @@
+{% load static %}
+{% load django_browser_reload %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>TaskFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'tareas/css/home.css' %}">
 </head>
 <body>
 
-    <h1>Bienvenido a TaskFlow</h1>
-    <p>Seleccione una opción</p>
+    <div class="container">
+        <h1 class="titulo">Bienvenido a TaskFlow</h1>
+        
 
-    <a href="/tareas/">
-        <button>Ver Tareas</button>
-    </a>
+        <div class="contenedor-botones">
+            <a class="boton boton-tareas" href="{% url 'listar_tareas' %}">
+    Ver Tareas
+</a>
 
-    <a href="/admin/">
-        <button>Administrador</button>
-    </a>
+            <a class="boton boton-admin" href="/admin/">
+    Administrador
+</a>
 
+        </div>
+    </div>
+ {% django_browser_reload_script %}
 </body>
 </html>

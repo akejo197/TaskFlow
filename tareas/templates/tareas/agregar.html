@@ -3,25 +3,42 @@
 {% block title %}agregar_tarea{% endblock %}
 
 {% block content %}
-    <h2>agregar tarea</h2>
+<h2 class="titulo-tarea">Agregar tarea</h2>
 
-<h2>Agregar tarea</h2>
-
-<form method="post">
+<div class="w-50 formulario">
+    <form method="post">
     {% csrf_token %}
 
-    <label>Nombre de la tarea:</label>
-    <input type="text" name="nombre_tarea">
+        <div class="mb-3">
+            <label for="nombre_tarea" class="form-label">
+                Tarea
+            </label>
+            <input
+            type="text"
+            class="form-control"
+            id="nombre_tarea"
+            name="nombre_tarea"
+            placeholder="Escribe el nombre de la tarea">
+        </div>
 
-    <br><br>
+        <div class="mb-3">
+            <label for="descripcion_tarea" class="form-label">
+                Descripción
+            </label>
+            <textarea
+                class="form-control"
+                id="descripcion_tarea"
+                name="descripcion_tarea"
+                rows="4"
+                placeholder="Escribe una descripción">          
+            </textarea>
+        </div>
 
-    <label>Descripción:</label>
-    <textarea name="descripcion_tarea"></textarea>
-
-    <br><br>
-
-    <button type="submit">Guardar</button>
-</form>
+        <button  type="submit" class="boton boton-guardar-tarea">
+            Agregar tarea
+        </button>
+    </form>
+</div>
 {% endblock %}
 
 
