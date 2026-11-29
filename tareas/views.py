@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .utilidades import cargar_tareas, guardar_tareas, generar_id
+from .utilidades import cargar_tareas, guardar_tareas, generar_id, obtener_total_tareas, obtener_tareas_realizadas, obtener_tareas_pendientes
 
 
 def home(request):
@@ -57,4 +57,8 @@ def marcar_tarea(request, id):
 
 
 def estadisticas(request):
-    return render(request, "tareas/estadisticas.html")
+    total_tareas = obtener_total_tareas()
+    tareas_realizadas = obtener_tareas_realizadas()
+    tareas_pendientes = obtener_tareas_pendientes()
+    return render(request, "tareas/estadisticas.html",{"total_tareas": total_tareas, "tareas_realizadas": tareas_realizadas, "tareas_pendientes": tareas_pendientes})
+

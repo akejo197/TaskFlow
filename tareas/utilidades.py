@@ -26,3 +26,26 @@ def generar_id(tareas):
 
         if nuevo_id not in ids_usados:
             return nuevo_id
+        
+def obtener_total_tareas():
+    tareas = cargar_tareas
+    return len(tareas())
+
+def obtener_tareas_realizadas():
+    tareas = cargar_tareas()
+    tareas_realizadas = 0
+    for tarea in tareas:
+        if tarea["estado"] == True:
+            tareas_realizadas += 1
+    
+    return tareas_realizadas
+
+def obtener_tareas_pendientes():
+    tareas = cargar_tareas()
+    tareas_pendientes = 0
+    
+    for tarea in tareas:
+        if tarea["estado"] == False:
+            tareas_pendientes += 1
+    
+    return tareas_pendientes

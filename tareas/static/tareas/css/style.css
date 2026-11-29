@@ -115,3 +115,31 @@ main{
     justify-content:center;
     align-items: center;
 }
+
+#estadisticas .card{
+    width: 250px;
+    height: 180px;
+    margin: 10px;
+}
+
+.card{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction: column;
+     background-color: rgb(15, 92, 147);
+     color: white;
+}
+.card-title{
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    height: 2em;
+    margin: 4px;
+
+}
+
+.card-text{
+    color:yellow;
+    font-size: 4rem;
+}

@@ -3,7 +3,7 @@
         "id": 46827,
         "nombre_tarea": "Actualizar repositorio",
         "descripcion_tarea": "Subir los cambios recientes del proyecto a GitHub.",
-        "estado": false
+        "estado": true
     },
     {
         "id": 91563,
