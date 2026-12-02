@@ -1,5 +1,7 @@
 from django.shortcuts import render, redirect
-from .utilidades import cargar_tareas, guardar_tareas, generar_id, obtener_total_tareas, obtener_tareas_realizadas, obtener_tareas_pendientes
+from .utilidades import obtener_total_tareas, obtener_tareas_realizadas, obtener_tareas_pendientes
+from .models import Tarea
+from django.shortcuts import get_object_or_404, redirect
 
 
 def home(request):
@@ -7,7 +9,7 @@ def home(request):
 
 
 def listar_tareas(request):
-    tareas = cargar_tareas()
+    tareas = Tarea.objects.all()
     return render(request, "tareas/listar.html", {"tareas": tareas})
 
 
@@ -17,14 +19,7 @@ def agregar_tarea(request):
         descripcion_tarea = request.POST.get("descripcion_tarea", "").strip()
 
         if nombre_tarea:
-            tareas = cargar_tareas()
-            tareas.append({
-                "id": generar_id(tareas),
-                "nombre_tarea": nombre_tarea,
-                "descripcion_tarea": descripcion_tarea,
-                "estado": False,
-            })
-            guardar_tareas(tareas)
+            Tarea.objects.create(nombre_tarea=nombre_tarea, descripcion_tarea=descripcion_tarea, estado=False)
 
         return redirect('listar_tareas')
 
@@ -33,26 +28,16 @@ def agregar_tarea(request):
 
 def eliminar_tarea(request, id):
     if request.method == "POST":
-        tareas = cargar_tareas()
-        
-        for tarea in tareas:
-            if tarea["id"] == id:
-                tareas.remove(tarea)
-                break
-            
-    guardar_tareas(tareas)
+        Tarea.objects.filter(id=id).delete()
     
     return redirect('listar_tareas')
 
 
 def marcar_tarea(request, id):
     if request.method == "POST":
-        tareas = cargar_tareas()
-        for tarea in tareas:
-            if tarea["id"] == id:
-                tarea["estado"] = True
-                break
-        guardar_tareas(tareas)
+        tarea = get_object_or_404(Tarea, id=id)
+        tarea.estado = True
+        tarea.save()
     return redirect('listar_tareas')
 
 

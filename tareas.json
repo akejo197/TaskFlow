@@ -1,17 +1,5 @@
 [
     {
-        "id": 46827,
-        "nombre_tarea": "Actualizar repositorio",
-        "descripcion_tarea": "Subir los cambios recientes del proyecto a GitHub.",
-        "estado": true
-    },
-    {
-        "id": 91563,
-        "nombre_tarea": "Realizar pruebas",
-        "descripcion_tarea": "Comprobar que agregar, marcar y eliminar tareas funcionen correctamente.",
-        "estado": false
-    },
-    {
         "id": 24786,
         "nombre_tarea": "Crear estadísticas",
         "descripcion_tarea": "Mostrar total de tareas, realizadas y pendientes en el dashboard.",
@@ -21,6 +9,24 @@
         "id": 75810,
         "nombre_tarea": "realizar comits",
         "descripcion_tarea": "realizar los comits pertinentes",
+        "estado": false
+    },
+    {
+        "id": 59165,
+        "nombre_tarea": "modulos sprint",
+        "descripcion_tarea": "realizar modulos de sprint",
+        "estado": false
+    },
+    {
+        "id": 37579,
+        "nombre_tarea": "gestionar tareas",
+        "descripcion_tarea": "Realizar la eliminacion de las tareas ya realizadas",
+        "estado": false
+    },
+    {
+        "id": 85988,
+        "nombre_tarea": "realizar commits",
+        "descripcion_tarea": "reaizar los comits correspondientes a las bases de datos",
         "estado": false
     }
 ]
