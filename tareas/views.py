@@ -4,6 +4,7 @@ from .models import Tarea
 from django.shortcuts import get_object_or_404, redirect
 
 
+
 def home(request):
     return render(request, "tareas/home.html")
 
