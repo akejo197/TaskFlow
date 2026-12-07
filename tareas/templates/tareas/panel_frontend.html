@@ -1,0 +1,62 @@
+{% extends "tareas/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="titulo_panel">Panel Frontend TaskFlow</h2>
+
+<div id="mensaje-api"></div>
+
+<form id="form-tarea-api" style="margin-bottom: 1.5rem;">
+
+    <div>
+        <label for="api_nombre">Nombre de la tarea:</label>
+        <input
+            id="api_nombre"
+            type="text"
+            required
+            placeholder="Ej: Estudiar Django">
+    </div>
+
+    <br>
+
+    <div>
+        <label for="api_descripcion">Descripción:</label>
+        <input
+            id="api_descripcion"
+            type="text"
+            placeholder="Ej: Revisar serializers y endpoints">
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Crear tarea vía API
+    </button>
+
+</form>
+
+
+
+<br><br>
+
+<table border="1" cellpadding="8">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody id="tabla-tareas-body">
+    </tbody>
+
+</table>
+
+<script src="{% static 'tareas/js/app_frontend.js' %}"></script>
+
+{% endblock %}
